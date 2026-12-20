@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Trees Cafe — Ruang Teduh & Sajian Hangat Bernuansa Alam</title>
+    <meta name="description" content="Mark Trees Cafe menghadirkan suasana kafe bernuansa alam dengan dinding rumput hijau, mural pohon, sofa kulit cokelat, dan sajian kopi serta makanan hangat.">
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1f4d36',
+                            light: '#2b6648',
+                            dark: '#163827',
+                            soft: '#e8efe9'
+                        },
+                        wood: {
+                            DEFAULT: '#8b5a2b',
+                            light: '#a6713e',
+                            dark: '#6d451f',
+                            soft: '#f3ebe1'
+                        },
+                        cream: {
+                            DEFAULT: '#faf7f2',
+                            dark: '#f2ece1'
+                        },
+                        ink: {
+                            DEFAULT: '#1e2421',
+                            muted: '#525c57'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(31, 77, 54, 0.08)',
+                        'card': '0 4px 20px -2px rgba(30, 36, 33, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-forest selection:text-cream overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. NAVBAR STICKY
+    ====================================================================== -->
+    <header id="navbar" class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-forest/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Nama Kafe -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-forest text-cream flex items-center justify-center shadow-sm group-hover:bg-wood transition-colors duration-300">
+                        <!-- Ikon Pohon / Daun SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22v-7"/>
+                            <path d="M9 22h6"/>
+                            <path d="M12 15c-4.4 0-8-3.1-8-7 0-2.8 1.9-5.2 4.6-6.3C9.6 1.2 10.8 1 12 1s2.4.2 3.4.7C18.1 2.8 20 5.2 20 8c0 3.9-3.6 7-8 7z"/>
+                            <path d="M12 11l-3-2.5"/>
+                            <path d="M12 9l3-2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-forest block leading-none">Mark Trees</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-wood font-semibold">Cafe & Botanical Space</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#tentang" class="text-sm font-medium text-ink/80 hover:text-forest transition-colors">Tentang Kami</a>
+                    <a href="#menu" class="text-sm font-medium text-ink/80 hover:text-forest transition-colors">Menu</a>
+                    <a href="#suasana" class="text-sm font-medium text-ink/80 hover:text-forest transition-colors">Suasana</a>
+                    <a href="#kontak" class="text-sm font-medium text-ink/80 hover:text-forest transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop & Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openReservationModal()" class="inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-cream text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-95">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        <span>Reservasi / Chat</span>
+                    </button>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl text-ink hover:bg-forest/10 focus:outline-none">
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-forest/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-forest-soft hover:text-forest transition-colors">Tentang Kami</a>
+            <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-forest-soft hover:text-forest transition-colors">Menu Unggulan</a>
+            <a href="#suasana" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-forest-soft hover:text-forest transition-colors">Galeri Suasana</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ink hover:bg-forest-soft hover:text-forest transition-colors">Kontak & Lokasi</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <!-- Dekorasi Latar Halus -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-forest/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-wood/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Kolom Teks Sambutan -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-soft text-forest text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-forest animate-pulse"></span>
+                        <span>Oase Hijau & Kopi Hangat di Tengah Kota</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-ink leading-[1.15]">
+                        Ruang Teduh untuk <span class="text-forest italic">Bercerita</span>, Bekerja, & <span class="text-wood">Menyesap Kopi.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Selamat datang di <strong class="text-ink font-semibold">Mark Trees Cafe</strong>. Nikmati ketenangan dinding rumput hijau, rindangnya tanaman gantung, serta empuknya sofa kulit cokelat sambil ditemani racikan kopi terbaik kami.
+                    </p>
+
+                    <!-- Tombol CTA Utama & Sekunder -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-light text-cream font-semibold px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all duration-200">
+                            <span>Lihat Menu</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-wood-soft text-wood border-2 border-wood/30 hover:border-wood font-semibold px-7 py-3.5 rounded-full transition-all duration-200">
+                            <span>Hubungi Kami</span>
+                        </a>
+                    </div>
+
+                    <!-- Kartu Info Jam Buka & Suasana (Highlight Bar) -->
+                    <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                        <div class="bg-white/80 backdrop-blur-sm border border-forest/10 rounded-2xl p-4 shadow-card">
+                            <div class="flex items-center gap-2.5 text-forest font-semibold text-sm mb-1">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                                </svg>
+                                <span>Jam Buka</span>
+                            </div>
+                            <p class="text-xs text-ink-muted font-medium">Setiap Hari<br><span class="text-ink font-semibold">08.00 – 22.00 WITA</span></p>
+                        </div>
+
+                        <div class="bg-white/80 backdrop-blur-sm border border-forest/10 rounded-2xl p-4 shadow-card">
+                            <div class="flex items-center gap-2.5 text-wood font-semibold text-sm mb-1">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+                                </svg>
+                                <span>WFC Friendly</span>
+                            </div>
+                            <p class="text-xs text-ink-muted font-medium">Wi-Fi Kencang &<br><span class="text-ink font-semibold">Stopkontak di Tiap Meja</span></p>
+                        </div>
+
+                        <div class="bg-white/80 backdrop-blur-sm border border-forest/10 rounded-2xl p-4 shadow-card">
+                            <div class="flex items-center gap-2.5 text-forest font-semibold text-sm mb-1">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                                </svg>
+                                <span>Suasana Asri</span>
+                            </div>
+                            <p class="text-xs text-ink-muted font-medium">Indoor Ber-AC &<br><span class="text-ink font-semibold">Taman Dinding Hijau</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Hero -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-soft border-4 border-white aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Suasana hangat Mark Trees Cafe dengan tanaman hijau dan meja kayu"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x800/1f4d36/faf7f2?text=Mark+Trees+Cafe';"
+                            class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+                        
+                        <!-- Badge Mengambang di atas Foto -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-cream/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-wood/20 max-w-xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-wood text-cream flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-wood">Menu Favorit</p>
+                                    <p class="font-serif font-bold text-ink text-base">Mark Trees Forest Latte</p>
+                                    <p class="text-xs text-ink-muted">Espresso Arabika, Gula Aren & Pandan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TENTANG KAMI
+    ====================================================================== -->
+    <section id="tentang" class="py-20 lg:py-24 bg-cream-dark/60 border-y border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolase Gambar Interior -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-card aspect-[3/4] border-2 border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" 
+                                alt="Tanaman gantung dan nuansa kayu di Mark Trees Cafe"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x530/2b6648/faf7f2?text=Tanaman+Hijau';"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="bg-forest text-cream p-5 rounded-2xl shadow-card">
+                            <p class="font-serif text-2xl font-bold">100%</p>
+                            <p class="text-xs text-cream/85 mt-1">Biji Kopi Pilihan Nusantara & Bahan Segar Setiap Hari</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-6">
+                        <div class="bg-wood text-cream p-5 rounded-2xl shadow-card">
+                            <p class="font-serif text-xl font-bold">Nyaman & Hangat</p>
+                            <p class="text-xs text-cream/90 mt-1">Perpaduan sofa kulit cokelat, kayu alami, & hijau dedaunan</p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-card aspect-[3/4] border-2 border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" 
+                                alt="Meja kayu dan secangkir kopi hangat"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x530/8b5a2b/faf7f2?text=Kopi+Hangat';"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narasi Cerita Kafe -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-wood">Tentang Mark Trees Cafe</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                        Menghadirkan Ketenteraman Hutan ke Dalam Setiap Sudut Ruangan
+                    </h2>
+                    <p class="text-ink-muted leading-relaxed text-base">
+                        Mark Trees Cafe lahir dari keinginan sederhana: menciptakan tempat singgah yang terasa seperti pulang ke rumah yang teduh. Kami memadukan elemen alam ke dalam interior ruangan—mulai dari <span class="text-ink font-medium">dinding rumput hijau yang segar, mural pohon yang menenangkan mata, hingga tanaman hijau yang menjuntai lembut</span> di langit-langit.
+                    </p>
+                    <p class="text-ink-muted leading-relaxed text-base">
+                        Duduklah di atas <span class="text-ink font-medium">sofa kulit cokelat kami yang empuk</span> atau pilih meja kayu hangat di sudut ruangan. Baik untuk menyelesaikan pekerjaan, berdiskusi santai bersama sahabat, maupun menikmati waktu sendiri, tim barista kami selalu siap menyambut Anda dengan senyum ramah.
+                    </p>
+
+                    <!-- 3 Pilar Keunggulan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-cream p-5 rounded-2xl border border-forest/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-forest-soft text-forest flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M12 22v-7"/><path d="M12 15c-4.4 0-8-3.1-8-7 0-2.8 1.9-5.2 4.6-6.3C9.6 1.2 10.8 1 12 1s2.4.2 3.4.7C18.1 2.8 20 5.2 20 8c0 3.9-3.6 7-8 7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-ink mb-1">Nuansa Alami</h3>
+                            <p class="text-xs text-ink-muted leading-relaxed">Dinding rumput, mural pohon, dan tanaman hidup yang menyegarkan pikiran.</p>
+                        </div>
+
+                        <div class="bg-cream p-5 rounded-2xl border border-forest/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-wood-soft text-wood flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-ink mb-1">Duduk Nyaman</h3>
+                            <p class="text-xs text-ink-muted leading-relaxed">Sofa kulit cokelat ergonomis dan meja kayu luas untuk nongkrong maupun kerja.</p>
+                        </div>
+
+                        <div class="bg-cream p-5 rounded-2xl border border-forest/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-forest-soft text-forest flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-ink mb-1">Pelayanan Hangat</h3>
+                            <p class="text-xs text-ink-muted leading-relaxed">Disajikan sepenuh hati dengan cita rasa kopi dan hidangan yang konsisten.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MENU UNGGULAN (DINAMIS & MUDAH DIUBAH DI SCRIPT JS)
+    ====================================================================== -->
+    <section id="menu" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Bagian Menu -->
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-wood">Sajian Pilihan Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Menu Unggulan Mark Trees</h2>
+                <p class="text-ink-muted text-sm sm:text-base">
+                    Diracik dari biji kopi pilihan dan bahan segar berkualitas untuk menemani obrolan hangat maupun fokus kerja Anda.
+                </p>
+            </div>
+
+            <!-- Tab Filter Kategori Menu -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+                <button onclick="filterMenu('semua')" data-filter="semua" class="menu-tab active px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-forest text-cream shadow-sm">
+                    Semua Menu
+                </button>
+                <button onclick="filterMenu('minuman')" data-filter="minuman" class="menu-tab px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-white text-ink hover:bg-forest-soft border border-forest/15">
+                    Kopi & Minuman Segar
+                </button>
+                <button onclick="filterMenu('makanan')" data-filter="makanan" class="menu-tab px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-white text-ink hover:bg-forest-soft border border-forest/15">
+                    Makanan & Camilan
+                </button>
+            </div>
+
+            <!-- Container Grid Menu (Diisi oleh JavaScript agar mudah diedit harganya) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item menu akan dirender otomatis di sini -->
+            </div>
+
+            <!-- Catatan Bawah Menu -->
+            <div class="mt-12 text-center bg-wood-soft/70 border border-wood/20 rounded-2xl p-6 max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-left">
+                    <p class="font-serif font-bold text-ink text-base">Ingin memesan lebih dulu atau tanya ketersediaan menu?</p>
+                    <p class="text-xs sm:text-sm text-ink-muted">Tersedia juga opsi susu oat/almond dan tingkat kemanisan sesuai selera Anda.</p>
+                </div>
+                <button onclick="openReservationModal()" class="shrink-0 bg-wood hover:bg-wood-dark text-cream text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+                    Tanya Barista
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. GALERI SUASANA
+    ====================================================================== -->
+    <section id="suasana" class="py-20 lg:py-24 bg-forest text-cream relative overflow-hidden">
+        <!-- Aksen Dekoratif -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#faf7f2 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-wood-soft/90">Galeri Ruang & Estetika</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream">Sudut Favorit di Mark Trees Cafe</h2>
+                    <p class="text-cream/80 text-sm sm:text-base">
+                        Intip kehangatan interior kami—perpaduan dinding rumput hijau, mural pohon artistik, sofa kulit cokelat, dan pencahayaan alami yang menenangkan.
+                    </p>
+                </div>
+                <p class="text-xs text-cream/70 italic">Klik foto untuk memperbesar tampilan</p>
+            </div>
+
+            <!-- Bento Grid Galeri Suasana -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
+                
+                <!-- Item 1: Besar Kiri (Dinding Rumput & Tanaman Gantung) -->
+                <div onclick="openLightbox(this)" data-title="Dinding Rumput Hijau & Tanaman Gantung" data-desc="Nuansa segar dedaunan hijau yang memanjakan mata dan membuat udara terasa lebih sejuk." class="lg:col-span-7 group relative rounded-3xl overflow-hidden cursor-pointer aspect-[16/10] bg-forest-dark border border-white/15">
+                    <img 
+                        src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80" 
+                        alt="Interior kafe dengan tanaman hijau gantung dan dinding asri"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x500/2b6648/faf7f2?text=Dinding+Rumput+%26+Tanaman+Gantung';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-forest/90 text-cream text-[11px] font-semibold mb-2 border border-white/20">Botanical Wall</span>
+                        <h3 class="font-serif text-xl font-bold text-white">Dinding Rumput Hijau & Tanaman Gantung</h3>
+                        <p class="text-xs text-cream/80 mt-1">Sudut paling menyegarkan untuk melepas penat setelah seharian beraktivitas.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Kanan Atas (Sofa Kulit Cokelat) -->
+                <div onclick="openLightbox(this)" data-title="Sudut Sofa Kulit Cokelat & Kayu Hangat" data-desc="Area duduk empuk yang dirancang khusus untuk obrolan akrab maupun membaca buku dengan santai." class="lg:col-span-5 group relative rounded-3xl overflow-hidden cursor-pointer aspect-[16/10] lg:aspect-auto bg-forest-dark border border-white/15">
+                    <img 
+                        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" 
+                        alt="Sudut sofa kulit cokelat dan meja kayu"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x500/8b5a2b/faf7f2?text=Sofa+Kulit+Cokelat';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-wood/90 text-cream text-[11px] font-semibold mb-2">Cozy Lounge</span>
+                        <h3 class="font-serif text-xl font-bold text-white">Sudut Sofa Kulit Cokelat</h3>
+                        <p class="text-xs text-cream/80 mt-1">Kenyamanan ekstra untuk bersantai bersama teman dan keluarga.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Kiri Bawah (Mural Pohon & Cahaya Hangat) -->
+                <div onclick="openLightbox(this)" data-title="Area Mural Pohon & Pencahayaan Alami" data-desc="Sentuhan artistik mural pohon berpadu dengan lampu temaram yang hangat di sore hari." class="lg:col-span-5 group relative rounded-3xl overflow-hidden cursor-pointer aspect-[16/10] bg-forest-dark border border-white/15">
+                    <img 
+                        src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=800&q=80" 
+                        alt="Mural pohon dan suasana sore di kafe"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/163827/faf7f2?text=Mural+Pohon+Estetik';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-forest/90 text-cream text-[11px] font-semibold mb-2 border border-white/20">Art & Nature</span>
+                        <h3 class="font-serif text-xl font-bold text-white">Mural Pohon & Cahaya Hangat</h3>
+                        <p class="text-xs text-cream/80 mt-1">Latar estetik yang menenangkan dan ramah untuk berfoto.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Kanan Bawah (Meja Kayu & Ruang Kerja Santai) -->
+                <div onclick="openLightbox(this)" data-title="Meja Kayu Solid & Ruang Kerja Santai" data-desc="Dilengkapi akses Wi-Fi cepat dan colokan listrik yang mudah dijangkau di setiap sudut meja kayu." class="lg:col-span-7 group relative rounded-3xl overflow-hidden cursor-pointer aspect-[16/10] bg-forest-dark border border-white/15">
+                    <img 
+                        src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&w=1000&q=80" 
+                        alt="Meja dan kursi kayu untuk kerja santai di kafe"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x450/6d451f/faf7f2?text=Meja+Kayu+WFC';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-wood/90 text-cream text-[11px] font-semibold mb-2">Work & Chill</span>
+                        <h3 class="font-serif text-xl font-bold text-white">Meja-Kursi Kayu & Ruang Produktif</h3>
+                        <p class="text-xs text-cream/80 mt-1">Pilihan ideal untuk WFC, diskusi kelompok kecil, atau menikmati makan siang.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. KONTAK & LOKASI
+    ====================================================================== -->
+    <section id="kontak" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Kolom Info Lokasi & Chat Langsung -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-wood">Kunjungi Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                        Mari Singgah & Nikmati Suasana Teduh Kami
+                    </h2>
+                    <p class="text-ink-muted text-sm sm:text-base leading-relaxed">
+                        Kami menantikan kehadiran Anda di Mark Trees Cafe. Ingin memesan meja untuk acara kecil, rapat santai, atau sekadar menanyakan menu hari ini? Hubungi kami kapan saja.
+                    </p>
+
+                    <!-- Daftar Detail Kontak -->
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-forest/10 shadow-card">
+                            <div class="w-10 h-10 rounded-xl bg-forest-soft text-forest flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm text-ink">Alamat Kafe</h3>
+                                <p class="text-xs sm:text-sm text-ink-muted mt-0.5">Jl. Rindang Teduh No. 28, Kompleks Taman Hijau (Dekat Pusat Kota)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-forest/10 shadow-card">
+                            <div class="w-10 h-10 rounded-xl bg-wood-soft text-wood flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm text-ink">Jam Operasional</h3>
+                                <p class="text-xs sm:text-sm text-ink-muted mt-0.5">Senin – Minggu: 08.00 – 22.00 WITA<br><span class="text-forest font-medium">Buka setiap hari termasuk hari libur</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-forest/10 shadow-card">
+                            <div class="w-10 h-10 rounded-xl bg-forest-soft text-forest flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm text-ink">WhatsApp & Telepon</h3>
+                                <p class="text-xs sm:text-sm text-ink-muted mt-0.5">+62 812-3456-7890 • @marktreescafe</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Chat Langsung WhatsApp -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <a href="https://wa.me/6281234567890?text=Halo%20Mark%20Trees%20Cafe,%20saya%20ingin%20bertanya%20mengenai%20reservasi%20meja%20/%20menu." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-forest hover:bg-forest-light text-cream font-semibold px-6 py-3.5 rounded-full shadow-md transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                            </svg>
+                            <span>Chat Langsung via WhatsApp</span>
+                        </a>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-wood-soft text-wood border border-wood/30 font-semibold px-6 py-3.5 rounded-full transition-all">
+                            <span>Buka Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Form Reservasi / Pesan Singkat -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-forest/10 shadow-soft">
+                        <h3 class="font-serif text-2xl font-bold text-ink mb-2">Reservasi Meja atau Kirim Pesan</h3>
+                        <p class="text-xs sm:text-sm text-ink-muted mb-6">
+                            Isi formulir singkat di bawah ini untuk memesan sofa kulit cokelat, meja kayu kerja, atau menyampaikan pertanyaan.
+                        </p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nama" class="block text-xs font-semibold text-ink mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="nama" required placeholder="Contoh: Rina Maharani" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-forest/15 text-sm text-ink focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all">
+                                </div>
+                                <div>
+                                    <label for="whatsapp" class="block text-xs font-semibold text-ink mb-1.5">Nomor WhatsApp *</label>
+                                    <input type="tel" id="whatsapp" required placeholder="Contoh: 08123456789" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-forest/15 text-sm text-ink focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="tanggal" class="block text-xs font-semibold text-ink mb-1.5">Tanggal Kunjungan</label>
+                                    <input type="date" id="tanggal" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-forest/15 text-sm text-ink focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all">
+                                </div>
+                                <div>
+                                    <label for="jumlah" class="block text-xs font-semibold text-ink mb-1.5">Jumlah Tamu</label>
+                                    <select id="jumlah" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-forest/15 text-sm text-ink focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all">
+                                        <option value="1-2 Orang">1 – 2 Orang</option>
+                                        <option value="3-4 Orang">3 – 4 Orang</option>
+                                        <option value="5-8 Orang">5 – 8 Orang</option>
+                                        <option value="Lebih dari 8 Orang">Lebih dari 8 Orang</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="area" class="block text-xs font-semibold text-ink mb-1.5">Pilihan Sudut</label>
+                                    <select id="area" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-forest/15 text-sm text-ink focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all">
+                                        <option value="Sofa Kulit Cokelat">Sofa Kulit Cokelat</option>
+                                        <option value="Meja Kayu (WFC/Santai)">Meja Kayu (WFC/Santai)</option>
+                                        <option value="Dekat Dinding Rumput">Dekat Dinding Rumput</option>
+                                        <option value="Bebas / Mana Saja">Bebas / Mana Saja</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="catatan" class="block text-xs font-semibold text-ink mb-1.5">Catatan Tambahan / Pertanyaan</label>
+                                <textarea id="catatan" rows="3" placeholder="Misal: Minta meja dekat colokan listrik, atau pesan menu terlebih dahulu..." class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-forest/15 text-sm text-ink focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 transition-all"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-wood hover:bg-wood-dark text-cream font-semibold px-7 py-3.5 rounded-full shadow-sm transition-all">
+                                    <span>Kirim Permintaan Reservasi</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                </button>
+                                <span class="text-xs text-ink-muted">Konfirmasi cepat via WhatsApp dalam hitungan menit.</span>
+                            </div>
+                        </form>
+
+                        <!-- Kotak Pesan Sukses (Tersembunyi secara default) -->
+                        <div id="form-feedback" class="hidden mt-5 p-4 rounded-2xl bg-forest-soft border border-forest/20 text-forest text-sm flex items-start gap-3">
+                            <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <div>
+                                <p class="font-bold">Terima kasih! Permintaan Anda telah tercatat.</p>
+                                <p id="feedback-detail" class="text-xs text-ink-muted mt-1"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="bg-ink text-cream/80 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-forest text-cream flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 22v-7"/><path d="M12 15c-4.4 0-8-3.1-8-7 0-2.8 1.9-5.2 4.6-6.3C9.6 1.2 10.8 1 12 1s2.4.2 3.4.7C18.1 2.8 20 5.2 20 8c0 3.9-3.6 7-8 7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg text-cream">Mark Trees Cafe</span>
+                        <p class="text-xs text-cream/60">Ruang Teduh & Sajian Hangat Bernuansa Alam</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm">
+                    <a href="#tentang" class="hover:text-cream transition-colors">Tentang Kami</a>
+                    <a href="#menu" class="hover:text-cream transition-colors">Menu</a>
+                    <a href="#suasana" class="hover:text-cream transition-colors">Suasana</a>
+                    <a href="#kontak" class="hover:text-cream transition-colors">Kontak</a>
+                </div>
+
+                <p class="text-xs text-cream/60 text-center md:text-right">
+                    &copy; <span id="year"></span> Mark Trees Cafe. Hak Cipta Dilindungi.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL RESERVASI CEPAT / CHAT (DARI NAVBAR & TOMBOL CTA)
+    ====================================================================== -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-forest/15 relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeReservationModal()" aria-label="Tutup modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white text-ink hover:bg-forest-soft flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-forest text-cream flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-ink">Reservasi & Chat Cepat</h3>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1 mb-5">
+                Pilih cara tercepat untuk terhubung dengan tim Mark Trees Cafe.
+            </p>
+
+            <div class="space-y-3">
+                <a href="https://wa.me/6281234567890?text=Halo%20Mark%20Trees%20Cafe,%20saya%20ingin%20reservasi%20meja%20hari%20ini." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full p-4 rounded-2xl bg-forest hover:bg-forest-light text-cream transition-colors">
+                    <div>
+                        <p class="font-semibold text-sm">Chat WhatsApp Langsung</p>
+                        <p class="text-xs text-cream/80">Respon cepat untuk tanya meja & menu</p>
+                    </div>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+
+                <a href="#kontak" onclick="closeReservationModal()" class="flex items-center justify-between w-full p-4 rounded-2xl bg-white hover:bg-wood-soft text-ink border border-wood/20 transition-colors">
+                    <div>
+                        <p class="font-semibold text-sm text-wood">Isi Formulir Reservasi Meja</p>
+                        <p class="text-xs text-ink-muted">Pilih sofa kulit cokelat atau meja kayu WFC</p>
+                    </div>
+                    <svg class="w-5 h-5 text-wood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LIGHTBOX GALERI SUASANA
+    ====================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/85 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="max-w-3xl w-full bg-cream rounded-3xl overflow-hidden shadow-2xl border border-white/20">
+            <div class="relative aspect-[16/10] bg-ink">
+                <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeLightbox()" aria-label="Tutup pratinjau" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ink/70 text-white hover:bg-ink flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <h4 id="lightbox-title" class="font-serif text-xl font-bold text-ink"></h4>
+                <p id="lightbox-desc" class="text-sm text-ink-muted mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: DATA MENU (MUDAH DIUBAH), INTERAKSI & FORM
+    ====================================================================== -->
+    <script>
+        /**
+         * DATA MENU MARK TREES CAFE
+         * Pemilik kafe dapat dengan mudah mengubah nama, kategori ('minuman' atau 'makanan'),
+         * harga, deskripsi, atau label badge di bawah ini.
+         */
+        const menuItems = [
+            {
+                id: 1,
+                nama: "Mark Trees Forest Latte",
+                kategori: "minuman",
+                harga: "Rp 28.000",
+                badge: "Favorit Utama",
+                deskripsi: "Perpaduan espresso Arabika pilihan, susu segar creamy, gula aren organik, dan sentuhan aroma pandan alami."
+            },
+            {
+                id: 2,
+                nama: "V60 Manual Brew Nusantara",
+                kategori: "minuman",
+                harga: "Rp 30.000",
+                badge: "Single Origin",
+                deskripsi: "Seduhan manual biji kopi Toraja atau Gayo dengan karakter rasa bersih, floral, dan tingkat keasaman seimbang."
+            },
+            {
+                id: 3,
+                nama: "Matcha Botanical Oat",
+                kategori: "minuman",
+                harga: "Rp 32.000",
+                badge: "Non-Kopi",
+                deskripsi: "Bubuk matcha hijau murni Uji Jepang yang dikocok lembut bersama susu oat nabati yang gurih dan menenangkan."
+            },
+            {
+                id: 4,
+                nama: "Cascara Berry Breeze",
+                kategori: "minuman",
+                harga: "Rp 26.000",
+                badge: "Segar",
+                deskripsi: "Seduhan teh kulit ceri kopi yang kaya antioksidan dipadukan dengan perasan lemon segar dan daun mint."
+            },
+            {
+                id: 5,
+                nama: "Croissant Butter & Kaya Toast",
+                kategori: "makanan",
+                harga: "Rp 25.000",
+                badge: "Teman Ngopi",
+                deskripsi: "Croissant renyah berlapis mentega Prancis disajikan hangat dengan selai srikaya pandan buatan rumah."
+            },
+            {
+                id: 6,
+                nama: "Nasi Ayam Sambal Matah Daun Jeruk",
+                kategori: "makanan",
+                harga: "Rp 38.000",
+                badge: "Makanan Utama",
+                deskripsi: "Nasi hangat dengan potongan ayam krispi lembut, siraman sambal matah segar, dan aroma daun jeruk purut."
+            },
+            {
+                id: 7,
+                nama: "Truffle Mushroom Pasta",
+                kategori: "makanan",
+                harga: "Rp 42.000",
+                badge: "Rekomendasi",
+                deskripsi: "Spaghetti al dente dengan saus krim jamur champignon, minyak truffle harum, dan taburan keju parmesan."
+            },
+            {
+                id: 8,
+                nama: "Mark Trees Platter Berbagi",
+                kategori: "makanan",
+                harga: "Rp 45.000",
+                badge: "Untuk Berbagi",
+                deskripsi: "Paket camilan lengkap berisi kentang goreng berbumbu, chicken bites, onion rings, dan dua saus pilihan."
+            },
+            {
+                id: 9,
+                nama: "Pisang Goreng Gula Aren Kayu Manis",
+                kategori: "makanan",
+                harga: "Rp 24.000",
+                badge: "Klasik Hangat",
+                deskripsi: "Pisang raja pilihan digoreng renyah keemasan dengan lelehan gula aren dan taburan bubuk kayu manis harum."
+            }
+        ];
+
+        // Render daftar menu ke dalam grid
+        function renderMenu(filter = 'semua') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = filter === 'semua' 
+                ? menuItems 
+                : menuItems.filter(item => item.kategori === filter);
+
+            grid.innerHTML = filtered.map(item => {
+                const isMinuman = item.kategori === 'minuman';
+                const badgeStyle = isMinuman 
+                    ? 'bg-forest-soft text-forest' 
+                    : 'bg-wood-soft text-wood';
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-forest/10 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${badgeStyle}">
+                                    ${item.badge}
+                                </span>
+                                <span class="font-serif font-bold text-lg text-wood">
+                                    ${item.harga}
+                                </span>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-ink mb-2">
+                                ${item.nama}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                                ${item.deskripsi}
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-forest/10 flex items-center justify-between text-xs">
+                            <span class="text-ink-muted capitalize font-medium">
+                                ${isMinuman ? 'Kopi & Minuman' : 'Makanan & Camilan'}
+                            </span>
+                            <a href="https://wa.me/6281234567890?text=Halo%20Mark%20Trees%20Cafe,%20saya%20ingin%20memesan%20${encodeURIComponent(item.nama)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest hover:text-wood inline-flex items-center gap-1 transition-colors">
+                                <span>Pesan</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter kategori tab menu
+        function filterMenu(kategori) {
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                if (btn.dataset.filter === kategori) {
+                    btn.classList.remove('bg-white', 'text-ink', 'border', 'border-forest/15');
+                    btn.classList.add('bg-forest', 'text-cream', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-forest', 'text-cream', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-ink', 'border', 'border-forest/15');
+                }
+            });
+            renderMenu(kategori);
+        }
+
+        // Toggle Menu Navigasi Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Kontrol Modal Reservasi / Chat
+        const reservationModal = document.getElementById('reservation-modal');
+        function openReservationModal() {
+            reservationModal.classList.remove('hidden');
+            reservationModal.classList.add('flex');
+        }
+        function closeReservationModal() {
+            reservationModal.classList.add('hidden');
+            reservationModal.classList.remove('flex');
+        }
+
+        // Kontrol Lightbox Galeri Suasana
+        const lightboxModal = document.getElementById('lightbox-modal');
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-img').alt = img.alt;
+            document.getElementById('lightbox-title').textContent = element.dataset.title;
+            document.getElementById('lightbox-desc').textContent = element.dataset.desc;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+
+        // Penanganan Form Kontak / Reservasi
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const jumlah = document.getElementById('jumlah').value;
+            const area = document.getElementById('area').value;
+            const tanggal = document.getElementById('tanggal').value || 'Hari ini';
+
+            const feedbackBox = document.getElementById('form-feedback');
+            const feedbackDetail = document.getElementById('feedback-detail');
+
+            feedbackDetail.textContent = `Halo ${nama}, kami menyiapkan reservasi untuk ${jumlah} di area ${area} (${tanggal}). Tim kami akan segera menghubungi WhatsApp Anda.`;
+            feedbackBox.classList.remove('hidden');
+            this.reset();
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('semua');
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
